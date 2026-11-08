@@ -72,9 +72,14 @@ _LOW_SIGNAL = re.compile(
     r'εργαστηρι\w*|σεμιναρι\w*|μαθημα\w*|ξεναγηση\w*|ημεριδα\w*|διαλεξη\w*|'
     r'παρουσιαση βιβλιου|παιδικ\w*|για παιδια|bazaar|bazar|παζαρι\w*|'
     r'workshop\w*|seminar\w*|masterclass\w*|webinar\w*|online|'
-    r'karaoke|καραοκε|open mic|jam session|quiz( night)?|yoga|γιογκα'
+    r'karaoke|καραοκε|open mic|jam session|quiz( night)?|yoga|γιογκα|'
+    # Student nights: what the tab was full of, and what nobody outside one
+    # faculty opens it for.
+    r'φοιτητ\w*|student\w*|erasmus|freshers?|πρωτοετ\w*'
     r')(?!\w)'
 )
+#: A night sold as "a party" rather than as an artist or an occasion.
+_PARTY = re.compile(r'(?<!\w)(party|parties|παρτι|παρτυ)(?!\w)')
 _TRIBUTE = re.compile(r'(?<!\w)(tribute|αφιερωμα)(?!\w)')
 
 #: A match between two sides ("ΑΡΗΣ – ΠΑΝΑΘΗΝΑΪΚΟΣ AKTOR"), one of them a club
@@ -178,10 +183,13 @@ def score(event, *, reports=0):
         reasons.append('a top-flight club')
     if _LOW_SIGNAL.search(title):
         points -= 25
-        reasons.append('a class or workshop, not a night out')
+        reasons.append('a class, workshop or student night, not a night out')
     elif _TRIBUTE.search(title):
         points -= 12
         reasons.append('a tribute act')
+    elif _PARTY.search(title):
+        points -= 12
+        reasons.append('a party night')
 
     if event.attendees:
         points += min(event.attendees * 3, 24)

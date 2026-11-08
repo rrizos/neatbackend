@@ -71,6 +71,18 @@ class ScoreTests(TestCase):
 
         self.assertLess(ranking.score(class_)[0], ranking.score(plain)[0] - 20)
 
+    def test_student_nights_and_party_listings_are_marked_down(self):
+        concert = make('Βασίλης Παπακωνσταντίνου live', image_url='https://x/a.jpg')
+        student = make('Φοιτητικό πάρτι υποδοχής πρωτοετών', image_url='https://x/a.jpg')
+        erasmus = make('ERASMUS WELCOME NIGHT', image_url='https://x/a.jpg')
+        party = make('Halloween Party', image_url='https://x/a.jpg')
+
+        for low in (student, erasmus):
+            self.assertIn('a class, workshop or student night, not a night out', ranking.score(low)[1])
+            self.assertLess(ranking.score(low)[0], ranking.FLOOR)
+        self.assertIn('a party night', ranking.score(party)[1])
+        self.assertLess(ranking.score(party)[0], ranking.score(concert)[0])
+
     def test_a_day_with_no_hour_is_marked_down(self):
         timed = make('Συναυλία Α')
         undated_hour = make('Συναυλία Β', hour=0)

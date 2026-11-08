@@ -113,7 +113,8 @@ and culture events, and anything sold out, selling fast, or given an extra
 date because of demand. In a smaller city the bar is relative: the events most
 of the town would know about.
 
-What does not belong: workshops, classes, seminars, lectures, children's
+What does not belong: student, Erasmus and freshers parties, club nights and
+generic "party" listings, workshops, classes, seminars, lectures, children's
 activities, guided tours, recurring weekly bar nights, open mics, karaoke,
 quizzes, bazaars, trade-only conferences, online events, private events,
 anything already over, and a run of dates that names no single date.
