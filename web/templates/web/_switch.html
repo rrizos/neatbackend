@@ -18,7 +18,7 @@ the buttons to exist.
       // the whole site rather than just this one.
       try { localStorage.setItem('neatLang', lang); } catch (e) {}
       var url = new URL(location.href);
-      if (lang === 'el') url.searchParams.delete('lang'); else url.searchParams.set('lang', lang);
+      if (lang === 'en') url.searchParams.delete('lang'); else url.searchParams.set('lang', lang);
       history.replaceState(null, '', url);
     }
   }
